@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.15, <1.16"
+  required_version = ">= 1.17, <1.18"
 
   required_providers {
     datadog = {
