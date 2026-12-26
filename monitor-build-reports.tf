@@ -84,7 +84,7 @@ resource "datadog_monitor" "build_report_unreachable" {
   EOT
 
   # Alert if the report endpoint was unreachable for all checks in the last 5m
-  query               = "min(last_5m):avg:jenkins.build_report.reachable{controller:${each.value.controller},job:${each.value.job}} < 1"
+  query               = "max(last_5m):avg:jenkins.build_report.reachable{controller:${each.value.controller},job:${each.value.job}} < 1"
   notify_audit        = false
   timeout_h           = 0
   no_data_timeframe   = 120
